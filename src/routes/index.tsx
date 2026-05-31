@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  Menu,
   Search,
   MapPin,
   Phone,
@@ -20,9 +19,7 @@ import {
   CalendarDays,
   BellRing,
   Upload,
-  LayoutDashboard,
   Wallet,
-  ExternalLink,
 } from "lucide-react";
 import { supabase, STAGES, type Enquiry, type Stage } from "@/lib/supabase";
 
@@ -140,7 +137,7 @@ function EnquiriesPage() {
   const [editing, setEditing] = useState<EditTarget>(null);
   const [confirmDelete, setConfirmDelete] = useState<Enquiry | null>(null);
   const [reminderOpen, setReminderOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [attachmentsOnly, setAttachmentsOnly] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -226,6 +223,7 @@ function EnquiriesPage() {
     const q = search.trim().toLowerCase();
     return enquiries.filter((e) => {
       if (filter && e.stage !== filter) return false;
+      if (attachmentsOnly && !e.estimate_file_url) return false;
       if (!q) return true;
       return (
         e.customer_name.toLowerCase().includes(q) ||
@@ -233,7 +231,7 @@ function EnquiriesPage() {
         e.location.toLowerCase().includes(q)
       );
     });
-  }, [enquiries, search, filter]);
+  }, [enquiries, search, filter, attachmentsOnly]);
 
   async function updateStage(id: number, stage: Stage) {
     setEnquiries((prev) =>
@@ -258,22 +256,9 @@ function EnquiriesPage() {
       <div className="mx-auto max-w-md">
         {/* Header */}
         <header className="flex items-center justify-between px-4 pt-5 pb-3">
-          <button
-            aria-label="Menu"
-            className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100"
-            onClick={() => setMenuOpen(true)}
-          >
-            <Menu className="h-6 w-6" />
-          </button>
-          <h1 className="text-base font-bold tracking-wide text-slate-900">
+          <h1 className="flex-1 text-center text-base font-bold tracking-wide text-slate-900">
             PANKTI ENGINEERING
           </h1>
-          <button
-            aria-label="Search"
-            className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100"
-          >
-            <Search className="h-5 w-5" />
-          </button>
         </header>
 
         {/* Stage cards */}
@@ -293,6 +278,8 @@ function EnquiriesPage() {
               label="Estimates"
               value={estimatesCount}
               tint="text-emerald-600"
+              active={attachmentsOnly}
+              onClick={() => setAttachmentsOnly((v) => !v)}
             />
             {STAGES.map((stage) => {
               const meta = STAGE_META[stage];
@@ -357,28 +344,39 @@ function EnquiriesPage() {
           )}
         </div>
       </div>
-      <SideMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        activeFilter={filter}
-        onSelect={(f) => {
-          setFilter(f);
-          setMenuOpen(false);
-        }}
-        onOpenVisits={() => {
-          setMenuOpen(false);
-          setReminderOpen(true);
-        }}
-      />
 
       {/* Floating add button */}
       <button
         onClick={() => setEditing("new")}
-        className="fixed bottom-6 right-1/2 z-20 flex translate-x-[min(13rem,46vw)] items-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-700 active:scale-95"
+        className="fixed bottom-20 right-1/2 z-20 flex translate-x-[min(13rem,46vw)] items-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-700 active:scale-95"
       >
         <Plus className="h-5 w-5" />
         Add Enquiry
       </button>
+
+      {/* Bottom navigation */}
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-md">
+          <button
+            type="button"
+            className="flex flex-1 flex-col items-center gap-1 py-3 text-blue-700"
+            aria-current="page"
+          >
+            <Users className="h-5 w-5" />
+            <span className="text-[11px] font-semibold">CRM</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              window.location.href = "https://manage.panktiengineering.com";
+            }}
+            className="flex flex-1 flex-col items-center gap-1 py-3 text-slate-600 active:scale-95"
+          >
+            <Wallet className="h-5 w-5" />
+            <span className="text-[11px] font-semibold">Payments</span>
+          </button>
+        </div>
+      </nav>
 
       {editing && (
         <EnquiryModal
