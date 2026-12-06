@@ -24,6 +24,24 @@ import {
 import { supabase, STAGES, type Enquiry, type Stage } from "@/lib/supabase";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Enquiries | Pankti Engineering" },
+      {
+        name: "description",
+        content:
+          "Manage customer enquiries, site visits, and estimates for Pankti Engineering.",
+      },
+      { property: "og:title", content: "Enquiries | Pankti Engineering" },
+      {
+        property: "og:description",
+        content:
+          "Manage customer enquiries, site visits, and estimates for Pankti Engineering.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: EnquiriesPage,
 });
 
