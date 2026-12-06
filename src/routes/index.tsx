@@ -19,7 +19,6 @@ import {
   CalendarDays,
   BellRing,
   Upload,
-  Wallet,
   Hammer,
   XCircle,
 } from "lucide-react";
@@ -290,7 +289,7 @@ function EnquiriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 via-slate-50 to-slate-50 pb-28">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 via-slate-50 to-slate-50 pb-24">
       <div className="mx-auto w-full max-w-md sm:max-w-2xl lg:max-w-4xl">
         {/* Header */}
         <header className="sticky top-0 z-10 flex items-center justify-between bg-blue-700/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-md backdrop-blur sm:rounded-b-2xl">
@@ -387,35 +386,12 @@ function EnquiriesPage() {
       {/* Floating add button */}
       <button
         onClick={() => setEditing("new")}
-        className="fixed bottom-20 right-1/2 z-20 flex translate-x-[min(13rem,46vw)] items-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-700 active:scale-95"
+        className="fixed bottom-6 right-1/2 z-20 flex translate-x-[min(13rem,46vw)] items-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-700 active:scale-95"
       >
         <Plus className="h-5 w-5" />
         Add Enquiry
       </button>
 
-      {/* Bottom navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-md">
-          <button
-            type="button"
-            className="flex flex-1 flex-col items-center gap-1 py-3 text-blue-700"
-            aria-current="page"
-          >
-            <Users className="h-5 w-5" />
-            <span className="text-[11px] font-semibold">CRM</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              window.location.href = "https://manage.panktiengineering.com";
-            }}
-            className="flex flex-1 flex-col items-center gap-1 py-3 text-slate-600 active:scale-95"
-          >
-            <Wallet className="h-5 w-5" />
-            <span className="text-[11px] font-semibold">Payments</span>
-          </button>
-        </div>
-      </nav>
 
       {editing && (
         <EnquiryModal
