@@ -20,6 +20,8 @@ import {
   BellRing,
   Upload,
   Wallet,
+  Hammer,
+  XCircle,
 } from "lucide-react";
 import { supabase, STAGES, type Enquiry, type Stage } from "@/lib/supabase";
 
@@ -95,6 +97,22 @@ const STAGE_META: Record<
     border: "border-green-500",
     badgeBg: "bg-green-50",
     badgeText: "text-green-700",
+  },
+  "Work Done": {
+    icon: Hammer,
+    text: "text-teal-600",
+    bg: "bg-teal-50",
+    border: "border-teal-500",
+    badgeBg: "bg-teal-50",
+    badgeText: "text-teal-700",
+  },
+  "Order Not Finalized": {
+    icon: XCircle,
+    text: "text-rose-600",
+    bg: "bg-rose-50",
+    border: "border-rose-400",
+    badgeBg: "bg-rose-50",
+    badgeText: "text-rose-700",
   },
 };
 
@@ -209,6 +227,8 @@ function EnquiriesPage() {
       "Estimate Sent": 0,
       "Price Negotiation": 0,
       "Order Final": 0,
+      "Work Done": 0,
+      "Order Not Finalized": 0,
     };
     for (const e of enquiries) {
       if (c[e.stage] !== undefined) c[e.stage] += 1;
@@ -270,13 +290,14 @@ function EnquiriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-28">
-      <div className="mx-auto max-w-md">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 via-slate-50 to-slate-50 pb-28">
+      <div className="mx-auto w-full max-w-md sm:max-w-2xl lg:max-w-4xl">
         {/* Header */}
-        <header className="flex items-center justify-between px-4 pt-5 pb-3">
-          <h1 className="flex-1 text-center text-base font-bold tracking-wide text-slate-900">
-            PANKTI ENGINEERING
-          </h1>
+        <header className="sticky top-0 z-10 flex items-center justify-between bg-blue-700/95 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-md backdrop-blur sm:rounded-b-2xl">
+          <div className="flex-1 text-center">
+            <h1 className="text-base font-bold tracking-wide">PANKTI ENGINEERING</h1>
+            <p className="text-[11px] font-medium text-blue-100">Enquiry Manager</p>
+          </div>
         </header>
 
         {/* Stage cards */}
@@ -340,13 +361,13 @@ function EnquiriesPage() {
         </div>
 
         {/* Enquiry list */}
-        <div className="space-y-3 px-3">
+        <div className="grid grid-cols-1 gap-3 px-3 md:grid-cols-2">
           {loading ? (
-            <div className="py-16 text-center text-sm text-slate-400">
+            <div className="py-16 text-center text-sm text-slate-400 md:col-span-2">
               Loading…
             </div>
           ) : visible.length === 0 ? (
-            <div className="rounded-2xl bg-white p-10 text-center text-sm text-slate-400 shadow-sm">
+            <div className="rounded-2xl bg-white p-10 text-center text-sm text-slate-400 shadow-sm md:col-span-2">
               No enquiries yet. Tap "Add Enquiry" to create one.
             </div>
           ) : (
@@ -555,7 +576,7 @@ function EnquiryCard({
   const cleanPhone = enquiry.phone.replace(/\D/g, "");
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100 transition hover:shadow-md">
       <div className="flex gap-3">
         <div
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-bold ${avatarClass}`}

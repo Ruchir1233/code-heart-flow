@@ -11,7 +11,9 @@ export type Stage =
   | "Site Visit Done"
   | "Estimate Sent"
   | "Price Negotiation"
-  | "Order Final";
+  | "Order Final"
+  | "Work Done"
+  | "Order Not Finalized";
 
 export interface Enquiry {
   id: number;
@@ -38,4 +40,6 @@ export const STAGES: Stage[] = [
   "Estimate Sent",
   "Price Negotiation",
   "Order Final",
+  "Work Done",
+  "Order Not Finalized",
 ];
