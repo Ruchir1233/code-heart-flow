@@ -817,13 +817,6 @@ function EnquiryModal({
         <form
           onSubmit={submit}
           className="space-y-3"
-          onFocusCapture={(ev) => {
-            const el = ev.target as HTMLElement;
-            window.setTimeout(
-              () => el.scrollIntoView({ block: "center", behavior: "smooth" }),
-              350,
-            );
-          }}
         >
           {(
             [
