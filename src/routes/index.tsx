@@ -785,7 +785,7 @@ function EnquiryModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl"
+        className="w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 pb-8 shadow-2xl sm:rounded-3xl"
         style={{ touchAction: "manipulation", WebkitOverflowScrolling: "touch" }}
         onClick={(e) => e.stopPropagation()}
       >
