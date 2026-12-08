@@ -794,6 +794,7 @@ function EnquiryModal({
   return (
     <div
       className="fixed inset-0 z-30 flex items-end justify-center bg-slate-900/60 sm:items-center"
+      style={{ height: "100dvh" }}
       onClick={onClose}
     >
       <div
@@ -813,7 +814,17 @@ function EnquiryModal({
           </button>
         </div>
 
-        <form onSubmit={submit} className="space-y-3">
+        <form
+          onSubmit={submit}
+          className="space-y-3"
+          onFocusCapture={(ev) => {
+            const el = ev.target as HTMLElement;
+            window.setTimeout(
+              () => el.scrollIntoView({ block: "center", behavior: "smooth" }),
+              350,
+            );
+          }}
+        >
           {(
             [
               ["customer_name", "Customer Name", "text", "e.g. Amit Panchal"],
