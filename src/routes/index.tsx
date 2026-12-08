@@ -707,7 +707,8 @@ function EnquiryModal({
         estimate_uploaded_at: target.estimate_uploaded_at ?? "",
       };
 
-  const [form, setForm] = useState(initial);
+  const [formState, setForm] = useState(initial);
+  const form = formState;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -742,9 +743,20 @@ function EnquiryModal({
     }
   }
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
+    const fd = new FormData(e.currentTarget);
+    const get = (k: string) => String(fd.get(k) ?? "");
+    const form = {
+      ...formState,
+      customer_name: get("customer_name"),
+      phone: get("phone"),
+      location: get("location"),
+      requirement: get("requirement"),
+      site_visit_date: get("site_visit_date"),
+      site_visit_notes: get("site_visit_notes"),
+    };
     if (
       !form.customer_name.trim() ||
       !form.phone.trim() ||
@@ -785,8 +797,7 @@ function EnquiryModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 pb-8 shadow-2xl sm:rounded-3xl"
-        style={{ touchAction: "manipulation", WebkitOverflowScrolling: "touch" }}
+        className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -816,14 +827,10 @@ function EnquiryModal({
               </label>
               <input
                 type={type}
-                value={form[key]}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, [key]: e.target.value }))
-                }
+                name={key}
+                defaultValue={form[key]}
                 placeholder={ph}
                 autoComplete="off"
-                autoCorrect="off"
-                spellCheck={false}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
               />
             </div>
@@ -834,15 +841,10 @@ function EnquiryModal({
               Requirement
             </label>
             <textarea
-              value={form.requirement}
-              onChange={(e) =>
-                setForm((f) => ({ ...f, requirement: e.target.value }))
-              }
+              name="requirement"
+              defaultValue={form.requirement}
               placeholder="Describe the work (e.g. 20x15 Shed work)"
               rows={3}
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
               className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
             />
           </div>
@@ -872,10 +874,8 @@ function EnquiryModal({
             </label>
             <input
               type="date"
-              value={form.site_visit_date || ""}
-              onChange={(e) =>
-                setForm((f) => ({ ...f, site_visit_date: e.target.value }))
-              }
+              name="site_visit_date"
+              defaultValue={form.site_visit_date || ""}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
             />
           </div>
@@ -885,15 +885,10 @@ function EnquiryModal({
               Site Visit Notes
             </label>
             <textarea
-              value={form.site_visit_notes || ""}
-              onChange={(e) =>
-                setForm((f) => ({ ...f, site_visit_notes: e.target.value }))
-              }
+              name="site_visit_notes"
+              defaultValue={form.site_visit_notes || ""}
               placeholder="Optional notes for the visit"
               rows={2}
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
               className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
             />
           </div>
