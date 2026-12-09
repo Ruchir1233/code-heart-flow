@@ -142,3 +142,6 @@
     color: var(--color-foreground);
   }
 }
+
+/* Larger base text for easier reading */
+html { font-size: 112.5%; }
